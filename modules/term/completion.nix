@@ -1,6 +1,11 @@
-{ config, ... }: {
-  # TODO: replace
-  flake.modules.hjem.term = config.flake.modules.hjem.carapace;
+{ config, inputs, ... }: {
+  flake.modules.nixos.term = config.flake.modules.nixos.inshellah;
+
+  flake.modules.nixos.inshellah = {
+    imports = [ inputs.inshellah.nixosModules.default ];
+    programs.inshellah.enable = true;
+  };
+
   flake.modules.hjem.carapace =
     { pkgs, lib, ... }:
     let
