@@ -49,16 +49,6 @@
             formatter.command = "nixfmt";
           }
           {
-            name = "fasm";
-            scope = "source.fasm";
-            file-types = [ "fasm" ];
-            comment-tokens = ";";
-            indent = {
-              tab-width = 8;
-              unit = "        ";
-            };
-          }
-          {
             name = "flix";
             scope = "source.flix";
             file-types = [ "flix" ];
@@ -72,18 +62,68 @@
             };
             language-servers = [ "flix-lsp" ];
           }
+          {
+            name = "fasm";
+            scope = "source.fasm";
+            file-types = [ "fasm" ];
+            grammar = "asm";
+            comment-tokens = ";";
+            indent = {
+              tab-width = 8;
+              unit = "        ";
+            };
+          }
+          {
+            name = "masm";
+            scope = "source.masm";
+            file-types = [
+              "asm"
+              "ASM"
+            ];
+            grammar = "asm";
+            comment-tokens = ";";
+            indent = {
+              tab-width = 4;
+              unit = "    ";
+            };
+          }
         ];
         grammar = [
           {
-            name = "fasm";
+            name = "asm";
             source = {
               git = "https://github.com/RubixDev/tree-sitter-asm";
-              rev = "04962e15f6b464cf1d75eada59506dc25090e186";
+              rev = "839741fef4dab5128952334624905c82b40c7133";
             };
           }
         ];
       };
     };
+    xdg.config.files."helix/runtime/queries/masm/highlights.scm".text = /* scm */ ''
+      (label [(ident) (word)] @label)
+
+      (instruction kind: (_) @function.builtin)
+      (reg) @variable.builtin
+      (meta kind: (_) @function.builtin)
+
+      [
+        (line_comment)
+        (block_comment)
+      ] @comment
+
+      (int) @number
+      (float) @number.float
+      (string) @string
+
+      [
+        "byte"
+        "word"
+        "dword"
+        "qword"
+        "ptr"
+        "rel"
+      ] @keyword
+    '';
   };
 
   flake.modules.hjem.lsps =
