@@ -6,5 +6,25 @@
       enable = true;
       configName = "general (ALT12)";
     };
+    nixpkgs.overlays = [
+      (final: prev: {
+        fetchurl =
+          args:
+          if
+            (
+              args ? url
+              && args.url == "https://github.com/bol-van/zapret/releases/download/v72.13/zapret-v72.13.tar.gz"
+            )
+          then
+            prev.fetchurl (
+              args
+              // {
+                hash = "sha256-JcdObF9Ilj+iRMKVXnZpSgfDlEckWgRX4u/cdLMxfmg=";
+              }
+            )
+          else
+            prev.fetchurl args;
+      })
+    ];
   };
 }
