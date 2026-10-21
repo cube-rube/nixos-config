@@ -11,7 +11,7 @@
 
         appimageTools.wrapType2 (finalAttrs: {
           pname = "packweave";
-          version = "1.0.0";
+          version = "2.0.1";
 
           src = fetchurl {
             url = "https://github.com/packweavers/packweave/releases/download/v${finalAttrs.version}/packweave-linux-x86_64.AppImage";
