@@ -11,6 +11,7 @@
         pkgs.lumafly
         pkgs.itch
         pkgs.the-powder-toy
+        pkgs.lutris
       ];
       programs.steam.enable = true;
       programs.steam.extraCompatPackages = [
