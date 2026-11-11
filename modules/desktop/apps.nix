@@ -28,6 +28,7 @@
         pkgs.spotify
         pkgs.kdePackages.kcalc
         pkgs.kdePackages.kdenlive
+        pkgs.davinci-resolve
         pkgs.haruna
         pkgs.cables
         tex
