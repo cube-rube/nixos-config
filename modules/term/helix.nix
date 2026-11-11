@@ -24,6 +24,7 @@
       };
 
       languages = {
+        "use-grammars".only = [ "asm" ];
         language-server = {
           autotools-language-server = {
             command = "autotools-language-server";
