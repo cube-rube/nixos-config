@@ -26,8 +26,6 @@
         pkgs.qbittorrent-enhanced
         pkgs.obsidian
         pkgs.spotify
-        pkgs.kdePackages.kcalc
-        pkgs.kdePackages.kdenlive
         pkgs.davinci-resolve
         pkgs.haruna
         pkgs.cables
@@ -56,6 +54,12 @@
         pkgs.hunspellDicts.ru_RU
         pkgs.hyphenDicts.en_US
         pkgs.hyphenDicts.ru_RU
+
+        pkgs.kdePackages.kcalc
+        pkgs.kdePackages.kdenlive
+        pkgs.kdePackages.dolphin
+        pkgs.kdePackages.kdegraphics-thumbnailers
+        pkgs.djvulibre
       ];
       fonts.packages = [
         pkgs.noto-fonts
