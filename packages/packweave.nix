@@ -11,12 +11,16 @@
 
         appimageTools.wrapType2 (finalAttrs: {
           pname = "packweave";
-          version = "2.0.1";
+          version = "2.1.0";
 
           src = fetchurl {
             url = "https://github.com/packweavers/packweave/releases/download/v${finalAttrs.version}/packweave-linux-x86_64.AppImage";
-            hash = "sha256-eATDsfTvmxslRzd0nsWmOsd3xV7SJsmetAU80xSmDk0=";
+            hash = "sha256-tmfBY9iVnfCcnVxty68sCKVZztlhb+/COFCS7o02aYU=";
           };
+
+          extraPkgs = pkgs: [
+            pkgs.libgpg-error
+          ];
 
           extraInstallCommands = /* sh */ ''
             install -D ${finalAttrs.contents}/packweave.desktop -t $out/share/applications/

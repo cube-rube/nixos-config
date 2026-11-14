@@ -19,16 +19,12 @@
     {
       environment.systemPackages = [
         pkgs.webcamoid
-        pkgs.krita
-        pkgs.blockbench
         pkgs.aseprite
         pkgs.mpv
         pkgs.qbittorrent-enhanced
         pkgs.obsidian
         pkgs.spotify
-        pkgs.davinci-resolve
         pkgs.haruna
-        pkgs.cables
         tex
         pkgs.typst
         pkgs.sioyek
@@ -43,6 +39,12 @@
             sha256 = "sha256-HC6V1w/KN1Zerl2ferVQcbx11V4+nRhCi7Z/EV/4Osk=";
           };
         }))
+
+        pkgs.davinci-resolve
+        pkgs.audacity
+        pkgs.cables
+        pkgs.krita
+        pkgs.blockbench
 
         pkgs.jetbrains.idea
         pkgs.jetbrains.pycharm

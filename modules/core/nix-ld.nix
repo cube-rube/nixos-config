@@ -10,7 +10,6 @@
         pkgs.zlib
         pkgs.zstd
         pkgs.stdenv.cc.cc
-        pkgs.stdenv.cc.cc.lib
         pkgs.curl
         pkgs.openssl
         pkgs.attr
@@ -32,6 +31,7 @@
         pkgs.libxfixes
         pkgs.libGL
         pkgs.libva
+        pkgs.pipewire
         pkgs.libxcb
         pkgs.libxdamage
         pkgs.libxshmfence
@@ -40,7 +40,6 @@
 
         # Required
         pkgs.glib
-        pkgs.gtk2
 
         # Inspired by steam
         # https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/st/steam/package.nix#L36-L85
@@ -54,7 +53,7 @@
         pkgs.zenity
         # glibc_multi.bin # Seems to cause issue in ARM
 
-        # Without these it silently fails
+        # # Without these it silently fails
         pkgs.libxinerama
         pkgs.libxcursor
         pkgs.libxrender
@@ -101,7 +100,6 @@
         pkgs.freeglut
         pkgs.libjpeg
         pkgs.libpng
-        pkgs.libpng12
         pkgs.libsamplerate
         pkgs.libmikmod
         pkgs.libtheora
@@ -140,6 +138,35 @@
         # Appimages need fuse, e.g. https://musescore.org/fr/download/musescore-x86_64.AppImage
         pkgs.fuse
         pkgs.e2fsprogs
+
+        # darktable nightly AppImage https://github.com/darktable-org/darktable/releases
+        pkgs.gmp
+
+        # RapidRaw
+        pkgs.harfbuzz
+        pkgs.libgpg-error
+        # https://github.com/xournalpp/xournalpp/releases/download/v1.2.4/xournalpp-1.2.4-x86_64.AppImage
+        pkgs.fribidi
+        pkgs.librsvg
+        # https://github.com/nix-community/nix-ld/issues/95#issuecomment-3041993870
+        (pkgs.runCommand "librsvg" { } ''
+          mkdir -p $out/lib/gdk-pixbuf-2.0/2.10.0/loaders
+          ln -s "${pkgs.librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader_svg.so" "$out/lib/libpixbufloader-svg.so"
+        '')
+
+        # pdfmastereditor
+        pkgs.sane-backends
+        pkgs.pkcs11helper
+
+        # Qt6 requires this (e.g. used in zxlive)
+        pkgs.libpulseaudio
+        pkgs.krb5
+        pkgs.libxcb-cursor
+        pkgs.libxcb-wm
+        pkgs.libxcb-util
+        pkgs.libxcb-image
+        pkgs.libxcb-keysyms
+        pkgs.libxcb-render-util
       ];
     };
 }
