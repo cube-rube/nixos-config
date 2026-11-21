@@ -50,6 +50,8 @@
       inputs.hjem.follows = "hjem";
     };
 
+    nixdg-ninja.url = "github:notashelf/nixdg-ninja";
+
     zapret = {
       url = "github:kartavkun/zapret-discord-youtube/64a8ee76f4f2e4a8d2751cb732f13448ee1e4fcf";
       inputs.nixpkgs.follows = "nixpkgs";
