@@ -27,6 +27,8 @@ in
       nixos.ssh-client
       nixos.ssh-server
       nixos.syncthing
+
+      nixos.boinc
     ];
   };
 }
