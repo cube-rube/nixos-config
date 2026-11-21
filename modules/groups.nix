@@ -22,7 +22,7 @@ in
 
       nixos.home
       nixos.gaming
-      nixos.kmscon
+      # nixos.kmscon
       nixos.probe-rs
       nixos.ssh-client
       nixos.ssh-server
