@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ self, config, ... }:
 {
   flake.modules.nixos.core = config.flake.modules.nixos.nix;
   flake.modules.nixos.nix =
@@ -11,7 +11,7 @@
 
       nix.package = pkgs.lixPackageSets.stable.lix;
 
-      nix.settings = (import <| inputs.self + /flake.nix).nixConfig // {
+      nix.settings = (import <| self + /flake.nix).nixConfig // {
         use-xdg-base-directories = true;
       };
 

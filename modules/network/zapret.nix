@@ -4,10 +4,10 @@
     imports = [ inputs.zapret.nixosModules.default ];
     services.zapret-discord-youtube = {
       enable = true;
-      configName = "general (ALT12)";
+      configName = "general(ALT12)";
     };
     nixpkgs.overlays = [
-      (final: prev: {
+      (_final: prev: {
         fetchurl =
           args:
           if

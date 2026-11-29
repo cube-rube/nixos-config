@@ -9,6 +9,9 @@
         nixfmt.enable = true;
         statix.enable = true;
       };
+      settings.excludes = [
+        ".tack/*"
+      ];
     };
   };
 }

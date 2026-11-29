@@ -1,0 +1,150 @@
+{
+  "$declared": {
+    "flake-parts": "github:hercules-ci/flake-parts",
+    "helium": "github:amaanq/helium-flake",
+    "hjem": "github:feel-co/hjem",
+    "hjem-rum": "github:snugnug/hjem-rum",
+    "import-tree": "github:vic/import-tree",
+    "inshellah": "github:manic-systems/inshellah",
+    "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
+    "nixdg-ninja": "github:notashelf/nixdg-ninja",
+    "nixos-core": "github:manic-systems/nixos-core",
+    "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
+    "systems": "github:nix-systems/default",
+    "treefmt-nix": "github:numtide/treefmt-nix",
+    "zapret": "github:kartavkun/zapret-discord-youtube",
+    "zapret-flowseal": "github:Flowseal/zapret-discord-youtube"
+  },
+  "flake-parts": {
+    "type": "github",
+    "owner": "hercules-ci",
+    "repo": "flake-parts",
+    "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+    "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+    "lastModified": 1793576659,
+    "patched": {
+      "path": "/nix/store/ajj8dbdngm0z94czhds58h76h9jpk193-source",
+      "narHash": "sha256-KphJFN+3MVzY/GEpKJQFY5VADE6OUznSWJ5E2FMSBVg=",
+      "lastModified": 1793576659,
+      "patches": [
+        {
+          "source": "https://github.com/hercules-ci/flake-parts/pull/357",
+          "url": "https://github.com/hercules-ci/flake-parts/pull/357",
+          "file": "patches/flake-parts/pr-357.patch",
+          "sha256": "c4b64f59f41ac4dfc9d2a2350a0b2330819ee3a8b5105670108ec1d328ba986f",
+          "head": "123840d2e75d0ad6012365b145ec9cf507622f6a"
+        }
+      ],
+      "diff": "58abeda79c252b1cef78295208730a3c39b051265b8bcd8fed8d549b2297bb77"
+    }
+  },
+  "helium": {
+    "type": "github",
+    "owner": "amaanq",
+    "repo": "helium-flake",
+    "rev": "8f978b543fe1863c84c543d379c543b21eacbb0e",
+    "narHash": "sha256-Qwy97hBOaFd1Om3X3vEJ73rYO1vb9hJk6Zbt4GJqH5o=",
+    "lastModified": 1795732087
+  },
+  "hjem": {
+    "type": "github",
+    "owner": "feel-co",
+    "repo": "hjem",
+    "rev": "d18b69ac5007602089b91714c194ce77dab7d10a",
+    "narHash": "sha256-1pa5tFqUKFkUtAap+wqET93Zvjc11lSN6EUeCXpk4yY=",
+    "lastModified": 1795817280
+  },
+  "hjem-rum": {
+    "type": "github",
+    "owner": "snugnug",
+    "repo": "hjem-rum",
+    "rev": "faaeffbe04022629e85fbcfa5d151195eaf42aff",
+    "narHash": "sha256-PjwQnXYCtqRS6RSupOIoWeuLq6DlevcBLrZ2q10RABE=",
+    "lastModified": 1795529453
+  },
+  "import-tree": {
+    "type": "github",
+    "owner": "vic",
+    "repo": "import-tree",
+    "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+    "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+    "lastModified": 1788467110
+  },
+  "inshellah": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "inshellah",
+    "rev": "57f5f704ed74c015bf1de1aad362e4b2962a3145",
+    "narHash": "sha256-jbFVHGu/tAi0AArVSLh76hBamDOgLZ7RQQA6AG6xoeM=",
+    "lastModified": 1795426402
+  },
+  "nix-cachyos-kernel": {
+    "type": "github",
+    "owner": "xddxdd",
+    "repo": "nix-cachyos-kernel",
+    "rev": "1c58b5ecf39360364ecd66ae36a867e144e2caf7",
+    "narHash": "sha256-B2K5hSEQpVT+IUsl7mH0alfoa+5J2bV90LO/lV9aDR8=",
+    "lastModified": 1795906640
+  },
+  "nixdg-ninja": {
+    "type": "github",
+    "owner": "notashelf",
+    "repo": "nixdg-ninja",
+    "rev": "6d296209d0dd406469102b977e3fa870da37bf4d",
+    "narHash": "sha256-M4dKtH7Uwfd73TNvwVcgT3nfvCGhSWOqnmFbhIg97AE=",
+    "lastModified": 1788885252
+  },
+  "nixos-core": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "nixos-core",
+    "rev": "ed45c4b8743331fbf856f5bd6056eaf80d314b91",
+    "narHash": "sha256-aoAUT98f0ReVnoBgv1kFeH8/Dm1omW9L0YEOuu57KIs=",
+    "lastModified": 1795839931
+  },
+  "nixpkgs": {
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1132319.e713fda5ec9f/nixexprs.tar.xz?lastModified=1795911899&rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
+    "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+    "narHash": "sha256-SBSMjrMszjivAkz/ppocNu6AF7GIxCeLJvV/V5C1fTg=",
+    "lastModified": 1795911899
+  },
+  "systems": {
+    "type": "github",
+    "owner": "nix-systems",
+    "repo": "default",
+    "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
+    "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
+    "lastModified": 1791244623
+  },
+  "treefmt-nix": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "treefmt-nix",
+    "rev": "36bb2486e0426bb2b4bee60f62378aa45f8a74e2",
+    "narHash": "sha256-gd/ELBtxxNGVD6f4pGBsQw3E/Yd6u0qfbZHT2E7NGvQ=",
+    "lastModified": 1795894162
+  },
+  "zapret": {
+    "type": "github",
+    "owner": "kartavkun",
+    "repo": "zapret-discord-youtube",
+    "rev": "9f475b3d6183e820b3d1c852896f3a14b38f4205",
+    "narHash": "sha256-SFwTuzhW80zahztrqy0F/Bprdjr5X++tWNUemlwdikA=",
+    "lastModified": 1794339294,
+    "public": true
+  },
+  "zapret-flowseal": {
+    "type": "github",
+    "owner": "Flowseal",
+    "repo": "zapret-discord-youtube",
+    "rev": "7b09000c6dd41d616525c8f9ca9b66161fa0d6fe",
+    "narHash": "sha256-HmdreuHiZA5SjaUGElRwc//FyamEnK8LriucnnW10E0=",
+    "lastModified": 1795985272,
+    "archive": {
+      "hash": "sha256-huN1MlyRKlM1XwOGN8qlvlPdMlD++z+x1zbyJ4dz8O4=",
+      "outHash": "sha256-pRV0eGke1d5YtpldFnTrUrtuvoVJ2A9HoYP4SCGyTKQ="
+    },
+    "public": true
+  }
+}
