@@ -5,7 +5,10 @@
   ];
 
   flake.modules.hjem.git =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
+    let
+      inherit (lib.meta) getExe;
+    in
     {
       packages = [
         pkgs.lazygit
@@ -38,7 +41,7 @@
       # };
 
       programs.nushell.aliases = {
-        lg = "lazygit";
+        lg = getExe pkgs.lazygit;
       };
     };
 
