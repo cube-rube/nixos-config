@@ -45,15 +45,19 @@
   flake.modules.hjem.jujutsu =
     { pkgs, ... }:
     {
+      packages = [
+        pkgs.jujutsu
+        pkgs.jjui
+        pkgs.watchman
+      ];
+
       xdg.config.files."jj/config.toml".generator = (pkgs.formats.toml { }).generate "jj-config.toml";
       xdg.config.files."jj/config.toml".value = {
         user.name = "Cuberub";
         user.email = "111195474+cube-rube@users.noreply.github.com";
-      };
 
-      packages = [
-        pkgs.jujutsu
-        pkgs.jjui
-      ];
+        fsmonitor.backend = "watchman";
+        fsmonitor.watchman.register-snapshot-trigger = true;
+      };
     };
 }
