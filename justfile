@@ -1,43 +1,36 @@
 export NH_FLAKE := "."
 
 hostname := `hostname`
-nh_args := ""
-nix_args := ""
-    
+
+# TODO: do smth with all this
 default:
     @just --list
 
-[doc('rebuild the host configuration
-    pass extra nh and nix flags
-    by setting "nix_args" and "nh_args" vars')]
+[doc('rebuild the host configuration')]
 switch HOST=hostname:
-    nh os switch {{"-a --hostname " + HOST + " " + nh_args}} -- {{"--accept-flake-config " + nix_args}}
+    nh os switch {{"-a --hostname " + HOST}}
     
-[doc('test configuration
-    pass extra nh and nix flags
-    by setting "nix_args" and "nh_args" vars')]
+[doc('test configuration')]
 test HOST=hostname:
-    nh os test {{"-a --hostname " + HOST + " " + nh_args}} -- {{"--accept-flake-config " + nix_args}}
+    nh os test {{"-a --hostname " + HOST}}
     
-[doc('boot configuration
-    pass extra nh and nix flags
-    by setting "nix_args" and "nh_args" vars')]
+[doc('boot configuration')]
 boot HOST=hostname:
-    nh os boot {{"-a --hostname " + HOST + " " + nh_args}} -- {{"--accept-flake-config " + nix_args}}
+    nh os boot {{"-a --hostname " + HOST}}
 
 build-vm HOST=hostname:
-    nh os build-vm {{"--hostname " + HOST + " " + nh_args}} -- {{"--accept-flake-config " + nix_args}}
+    nh os build-vm {{"--hostname " + HOST}}
 
 run-vm HOST: (build-vm HOST)
     ./result/bin/run-{{HOST}}-vm
 
 build HOST=hostname:
-    nh os build {{"--hostname " + HOST + " " + nh_args}} -- {{"--accept-flake-config " + nix_args}}
+    nh os build {{"--hostname " + HOST}}
     
-# update inputs
+[doc('update inputs')]
 up +INPUTS="":
     tack update {{INPUTS}}
 
-# open nix repl with configuration
+[doc('open nix repl with configuration')]
 repl HOST=hostname:
-    nh os repl --hostname {{HOST}} {{nh_args}}
+    nh os repl --hostname {{HOST}}

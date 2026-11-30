@@ -5,14 +5,30 @@
     { pkgs, ... }:
     {
       environment.systemPackages = [
-        pkgs.nix-output-monitor
-        pkgs.npins
+        pkgs.rom
+        pkgs.dix
       ];
 
-      nix.package = pkgs.lixPackageSets.stable.lix;
-
-      nix.settings = (import <| self + /flake.nix).nixConfig // {
+      nix.settings = {
+        extra-substituters = [
+          "https://nix-community.cachix.org/"
+        ];
+        extra-trusted-public-keys = [
+          "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+        ];
+        experimental-features = [
+          "flakes"
+          "nix-command"
+          "pipe-operators"
+          "cgroups"
+        ];
+        trusted-users = [
+          "root"
+          "@wheel"
+        ];
+        show-trace = true;
         use-xdg-base-directories = true;
+        use-cgroups = true;
       };
 
       nix.optimise.automatic = true;
