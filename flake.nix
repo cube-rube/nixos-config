@@ -26,16 +26,12 @@
     let
       inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
     in
-    inputs.flake-parts.lib.mkFlake
-      {
-        inherit inputs self;
-      }
-      (
-        inputs.import-tree [
-          ./modules
-          ./hosts
-          ./flake
-          ./packages
-        ]
-      );
+    inputs.flake-parts.lib.mkFlake { inherit inputs self; } (
+      inputs.import-tree [
+        ./modules
+        ./hosts
+        ./flake
+        ./packages
+      ]
+    );
 }

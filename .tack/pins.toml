@@ -64,3 +64,6 @@ type = "fetch"
 
 [inputs.helium]
 url = "github:amaanq/helium-flake"
+
+[inputs.sota-connect]
+url = "https://github.com/sotavpn/sotavpn-app/releases/download/v1.9.2/sota-connect-nix.tar.gz"

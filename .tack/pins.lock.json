@@ -10,6 +10,7 @@
     "nixdg-ninja": "github:notashelf/nixdg-ninja",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
+    "sota-connect": "https://github.com/sotavpn/sotavpn-app/releases/download/v1.9.2/sota-connect-nix.tar.gz",
     "systems": "github:nix-systems/default",
     "treefmt-nix": "github:numtide/treefmt-nix",
     "zapret": "github:kartavkun/zapret-discord-youtube",
@@ -108,6 +109,12 @@
     "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
     "narHash": "sha256-SBSMjrMszjivAkz/ppocNu6AF7GIxCeLJvV/V5C1fTg=",
     "lastModified": 1795911899
+  },
+  "sota-connect": {
+    "type": "tarball",
+    "url": "https://github.com/sotavpn/sotavpn-app/releases/download/v1.9.2/sota-connect-nix.tar.gz",
+    "narHash": "sha256-/pwx6/x3mSaV40A+l1DTeY86kQuvYYkYwQ6R8Sg77hY=",
+    "lastModified": 1795978859
   },
   "systems": {
     "type": "github",
