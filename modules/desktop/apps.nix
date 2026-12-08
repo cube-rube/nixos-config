@@ -46,8 +46,8 @@
         pkgs.krita
         pkgs.blockbench
 
-        pkgs.jetbrains.idea
-        pkgs.jetbrains.pycharm
+        # pkgs.jetbrains.idea
+        # pkgs.jetbrains.pycharm
         pkgs.zed-editor
 
         pkgs.libreoffice-qt-stable

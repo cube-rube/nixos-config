@@ -1,5 +1,4 @@
 { config, ... }:
-
 let
   nixos = config.flake.modules.nixos;
 in
@@ -11,6 +10,24 @@ in
       nixos.printing
     ];
   };
+
+  flake.modules.nixos.laptop.imports = [
+    # core without boot and kernel
+    nixos.docs
+    nixos.locale
+    nixos.nix
+    nixos.nixos-core
+
+    nixos.desktop
+    nixos.network
+    nixos.term
+
+    nixos.home
+    nixos.gaming
+    nixos.ssh-client
+    nixos.ssh-server
+    nixos.syncthing
+  ];
 
   flake.modules.nixos.workstation = {
     imports = [

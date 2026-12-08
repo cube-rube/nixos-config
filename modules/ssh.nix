@@ -13,7 +13,7 @@
   flake.modules.nixos.ssh-server = {
     services.openssh = {
       enable = true;
-      ports = [ ];
+      ports = [ 22 ];
       settings = {
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
